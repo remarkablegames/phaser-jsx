@@ -57,7 +57,7 @@
     "eslint-plugin-tsdoc": "0.5.4",
     "globals": "17.15.0",
     "husky": "9.1.7",
-    "jsdom": "31.0.1",
+    "jsdom": "31.2.0",
     "lint-staged": "17.7.0",
     "phaser": "4.2.1",
     "prettier": "3.10.2",
