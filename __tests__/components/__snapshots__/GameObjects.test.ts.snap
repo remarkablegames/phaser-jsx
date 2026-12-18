@@ -47,6 +47,7 @@ exports[`exports GameObjects 1`] = `
   "Rope": [Function],
   "Shader": [Function],
   "Shape": [Function],
+  "Sky": [Function],
   "Sprite": [Function],
   "SpriteGPULayer": [Function],
   "Stamp": [Function],
@@ -59,6 +60,7 @@ exports[`exports GameObjects 1`] = `
   "Triangle": [Function],
   "UpdateList": [Function],
   "Video": [Function],
+  "World3D": [Function],
   "Zone": [Function],
 }
 `;

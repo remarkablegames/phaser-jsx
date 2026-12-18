@@ -69,10 +69,12 @@ vi.mock('phaser', () => {
     Rectangle: makeGameObject('Rectangle'),
     Rope: makeGameObject('Rope'),
     Shader: makeGameObject('Shader'),
+    Sky: makeGameObject('Sky'),
     Sprite: makeGameObject('Sprite'),
     Text: MockText,
     TileSprite: makeGameObject('TileSprite'),
     Video: makeGameObject('Video'),
+    World3D: makeGameObject('World3D'),
     Zone: makeGameObject('Zone'),
     Arc: makeGameObject('Arc'),
     Particles: {
@@ -729,6 +731,22 @@ describe('reconcileTree', () => {
     expect(reconcileTree(element, null, scene)).toBeDefined();
   });
 
+  it('creates Sky via createGameObject', () => {
+    const element = {
+      type: Phaser.GameObjects.Sky,
+      props: { config: 'day', x: 1, y: 2, width: 3, height: 4 },
+    } as unknown as JSX.Element;
+    expect(reconcileTree(element, null, scene)).toBeDefined();
+    expect(Phaser.GameObjects.Sky).toHaveBeenCalledWith(
+      scene,
+      'day',
+      1,
+      2,
+      3,
+      4,
+    );
+  });
+
   it('creates TileSprite via createGameObject', () => {
     const element = {
       type: Phaser.GameObjects.TileSprite,
@@ -743,6 +761,15 @@ describe('reconcileTree', () => {
       props: {},
     } as unknown as JSX.Element;
     expect(reconcileTree(element, null, scene)).toBeDefined();
+  });
+
+  it('creates World3D via createGameObject', () => {
+    const element = {
+      type: Phaser.GameObjects.World3D,
+      props: { x: 1, y: 2, width: 3, height: 4 },
+    } as unknown as JSX.Element;
+    expect(reconcileTree(element, null, scene)).toBeDefined();
+    expect(Phaser.GameObjects.World3D).toHaveBeenCalledWith(scene, 1, 2, 3, 4);
   });
 
   it('creates Arc via createGameObject default branch', () => {
