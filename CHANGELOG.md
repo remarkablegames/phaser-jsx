@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0](https://github.com/remarkablegames/phaser-jsx/compare/v1.0.6...v1.1.0) (2026-12-18)
+
+
+### Features
+
+* **components:** add Sky and World3D GameObjects ([#1297](https://github.com/remarkablegames/phaser-jsx/issues/1297)) ([69e5bb6](https://github.com/remarkablegames/phaser-jsx/commit/69e5bb6f4bff750427dee58390149d2fdab9fdb4))
+
 ## [1.0.6](https://github.com/remarkablegames/phaser-jsx/compare/v1.0.5...v1.0.6) (2026-11-26)
 
 
