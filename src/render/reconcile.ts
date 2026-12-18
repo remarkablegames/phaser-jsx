@@ -15,31 +15,33 @@ type ChildElement = JSX.Element | JSX.Element[];
  * Props read by {@link createGameObject} to construct each game object.
  */
 interface CreateElementProps {
+  cacheKey?: string;
   color?: { r: number; g: number; b: number };
+  config?:
+    | string
+    | Phaser.Types.GameObjects.Sky.SkyColor[]
+    | Phaser.Types.GameObjects.Sky.SkyConfig;
+  fillAlpha?: number;
+  fillColor?: number;
+  flipV?: boolean;
+  font?: string;
   frame?: string | number;
+  height?: number;
+  indices?: number[];
+  intensity?: number;
+  path?: Phaser.Curves.Path;
   points?: number | Phaser.GameObjects.Rope['points'];
-  props?: {
-    cacheKey?: string;
-    fillAlpha?: number;
-    fillColor?: number;
-    flipV?: boolean;
-    font?: string;
-    height?: number;
-    indices?: number[];
-    intensity?: number;
-    path?: Phaser.Curves.Path;
-    radius?: number;
-    text?: string;
-    type?: string;
-    vertices?: number[];
-    visible?: boolean;
-    width?: number;
-    x?: number;
-    y?: number;
-  };
+  radius?: number;
   shader?: string;
   style?: Phaser.Types.GameObjects.Text.TextStyle;
+  text?: string;
   texture?: string | Phaser.Textures.Texture;
+  type?: string;
+  vertices?: number[];
+  visible?: boolean;
+  width?: number;
+  x?: number;
+  y?: number;
 }
 
 /**
@@ -226,7 +228,7 @@ function createGameObject(
   element: JSX.Element,
   scene: Phaser.Scene,
 ): Phaser.GameObjects.GameObject {
-  const { props, color, frame, points, shader, style, texture } =
+  const { color, config, frame, points, shader, style, texture, ...props } =
     element.props as CreateElementProps;
 
   /* eslint-disable @typescript-eslint/non-nullable-type-assertion-style, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-return */
@@ -235,9 +237,9 @@ function createGameObject(
     case element.type === Phaser.GameObjects.DynamicBitmapText: {
       const args = [
         scene,
-        props?.x as number,
-        props?.y as number,
-        props?.font as string,
+        props.x as number,
+        props.y as number,
+        props.font as string,
       ] satisfies ConstructorParameters<
         | typeof Phaser.GameObjects.BitmapText
         | typeof Phaser.GameObjects.DynamicBitmapText
@@ -250,10 +252,10 @@ function createGameObject(
       scene.add.existing(blitter);
       const args = [
         blitter,
-        props?.x as number,
-        props?.y as number,
+        props.x as number,
+        props.y as number,
         frame as string | number,
-        props?.visible as boolean,
+        props.visible as boolean,
       ] satisfies ConstructorParameters<typeof Phaser.GameObjects.Bob>;
       return new element.type(...args);
     }
@@ -269,7 +271,7 @@ function createGameObject(
     case element.type === Phaser.GameObjects.GameObject: {
       const args = [
         scene,
-        props?.type as string,
+        props.type as string,
       ] satisfies ConstructorParameters<typeof Phaser.GameObjects.GameObject>;
       return new element.type(...args);
     }
@@ -279,8 +281,8 @@ function createGameObject(
     case element.type === Phaser.GameObjects.NineSlice: {
       const args = [
         scene,
-        props?.x as number,
-        props?.y as number,
+        props.x as number,
+        props.y as number,
         texture as string | Phaser.Textures.Texture,
         frame,
       ] satisfies ConstructorParameters<
@@ -293,13 +295,13 @@ function createGameObject(
 
     case element.type === Phaser.GameObjects.Light: {
       const args = [
-        props?.x as number,
-        props?.y as number,
-        props?.radius as number,
+        props.x as number,
+        props.y as number,
+        props.radius as number,
         color?.r as number,
         color?.g as number,
         color?.b as number,
-        props?.intensity as number,
+        props.intensity as number,
       ] satisfies ConstructorParameters<typeof Phaser.GameObjects.Light>;
       return new element.type(...args);
     }
@@ -307,9 +309,9 @@ function createGameObject(
     case element.type === Phaser.GameObjects.PathFollower: {
       const args = [
         scene,
-        props?.path as Phaser.Curves.Path,
-        props?.x as number,
-        props?.y as number,
+        props.path as Phaser.Curves.Path,
+        props.x as number,
+        props.y as number,
         texture as string | Phaser.Textures.Texture,
         frame,
       ] satisfies ConstructorParameters<typeof Phaser.GameObjects.PathFollower>;
@@ -319,12 +321,12 @@ function createGameObject(
     case element.type === Phaser.GameObjects.Mesh2D: {
       const args = [
         scene,
-        props?.x as number,
-        props?.y as number,
+        props.x as number,
+        props.y as number,
         texture as string | Phaser.Textures.Texture,
-        props?.vertices as number[],
-        props?.indices as number[],
-        props?.flipV,
+        props.vertices as number[],
+        props.indices as number[],
+        props.flipV,
       ] satisfies ConstructorParameters<typeof Phaser.GameObjects.Mesh2D>;
       return new element.type(...args);
     }
@@ -332,15 +334,15 @@ function createGameObject(
     case element.type === Phaser.GameObjects.PointLight: {
       const args = [
         scene,
-        props?.x as number,
-        props?.y as number,
+        props.x as number,
+        props.y as number,
         // v8 ignore start
         color
           ? Phaser.Display.Color.GetColor(color.r, color.g, color.b)
           : // v8 ignore end
             undefined,
-        props?.radius,
-        props?.intensity,
+        props.radius,
+        props.intensity,
       ] satisfies ConstructorParameters<typeof Phaser.GameObjects.PointLight>;
       return new element.type(...args);
     }
@@ -348,12 +350,12 @@ function createGameObject(
     case element.type === Phaser.GameObjects.Rectangle: {
       const args = [
         scene,
-        props?.x as number,
-        props?.y as number,
-        props?.width,
-        props?.height,
-        props?.fillColor,
-        props?.fillAlpha,
+        props.x as number,
+        props.y as number,
+        props.width,
+        props.height,
+        props.fillColor,
+        props.fillAlpha,
       ] satisfies ConstructorParameters<typeof Phaser.GameObjects.Rectangle>;
       return new element.type(...args);
     }
@@ -361,8 +363,8 @@ function createGameObject(
     case element.type === Phaser.GameObjects.Zone: {
       const args = [
         scene,
-        props?.x as number,
-        props?.y as number,
+        props.x as number,
+        props.y as number,
       ] satisfies ConstructorParameters<typeof Phaser.GameObjects.Zone>;
       return new element.type(...args);
     }
@@ -370,8 +372,8 @@ function createGameObject(
     case element.type === Phaser.GameObjects.Rope: {
       const args = [
         scene,
-        props?.x,
-        props?.y,
+        props.x,
+        props.y,
         texture as string,
         frame,
         points,
@@ -386,12 +388,24 @@ function createGameObject(
       return new element.type(...args);
     }
 
+    case element.type === Phaser.GameObjects.Sky: {
+      const args = [
+        scene,
+        config,
+        props.x,
+        props.y,
+        props.width,
+        props.height,
+      ] satisfies ConstructorParameters<typeof Phaser.GameObjects.Sky>;
+      return new element.type(...args);
+    }
+
     case element.type === Phaser.GameObjects.Text: {
       const args = [
         scene,
-        props?.x as number,
-        props?.y as number,
-        props?.text as string,
+        props.x as number,
+        props.y as number,
+        props.text as string,
         style as Phaser.Types.GameObjects.Text.TextStyle,
       ] satisfies ConstructorParameters<typeof Phaser.GameObjects.Text>;
       return new element.type(...args);
@@ -400,10 +414,10 @@ function createGameObject(
     case element.type === Phaser.GameObjects.TileSprite: {
       const args = [
         scene,
-        props?.x as number,
-        props?.y as number,
-        props?.width as number,
-        props?.height as number,
+        props.x as number,
+        props.y as number,
+        props.width as number,
+        props.height as number,
         texture as string,
         frame,
       ] satisfies ConstructorParameters<typeof Phaser.GameObjects.TileSprite>;
@@ -413,10 +427,21 @@ function createGameObject(
     case element.type === Phaser.GameObjects.Video: {
       const args = [
         scene,
-        props?.x as number,
-        props?.y as number,
-        props?.cacheKey,
+        props.x as number,
+        props.y as number,
+        props.cacheKey,
       ] satisfies ConstructorParameters<typeof Phaser.GameObjects.Video>;
+      return new element.type(...args);
+    }
+
+    case element.type === Phaser.GameObjects.World3D: {
+      const args = [
+        scene,
+        props.x,
+        props.y,
+        props.width,
+        props.height,
+      ] satisfies ConstructorParameters<typeof Phaser.GameObjects.World3D>;
       return new element.type(...args);
     }
 

@@ -612,6 +612,22 @@ export const Shader = createComponent(GameObjects.Shader) as FC<
 >;
 
 /**
+ * A Sky Game Object.
+ *
+ * A Sky is a rectangle filled with a vertical gradient which is cut into chunky horizontal bands, like the raster skies of 16-bit games. It can also draw fields of stars over itself.
+ *
+ * You only give it the key colors, as you would the stops of a gradient in an art package, and it blends between them. Each band is `bandHeight` pixels tall, and is a single flat color.
+ */
+export const Sky = createComponent(GameObjects.Sky) as FC<
+  Props<GameObjects.Sky> & {
+    config?:
+      | string
+      | Phaser.Types.GameObjects.Sky.SkyColor[]
+      | Phaser.Types.GameObjects.Sky.SkyConfig;
+  }
+>;
+
+/**
  * A Gradient Game Object.
  *
  * This Game Object is a quad which displays a gradient. You can manipulate this object like any other, make it interactive, and use it in filters and masks to create visually stunning effects.
@@ -1123,6 +1139,13 @@ export const Video = createComponent(GameObjects.Video) as FC<
     y: GameObjects.Video['y'];
   }
 >;
+
+/**
+ * A World3D Game Object.
+ *
+ * A World3D holds, and draws, a small 3D world of textured shapes, billboards and lights, seen through its own 3D camera. A World3D can only be used with the WebGL Renderer.
+ */
+export const World3D = createComponent(GameObjects.World3D);
 
 /**
  * A Zone Game Object.
