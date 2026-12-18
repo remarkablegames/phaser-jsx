@@ -54,11 +54,13 @@ function Clicker() {
       />
 
       <Rectangle
-        x={80}
-        y={80}
+        x={16}
+        y={16}
         width={120}
         height={60}
         fillColor={0x6495ed}
+        originX={0}
+        originY={0}
       />
     </Fragment>
   );
